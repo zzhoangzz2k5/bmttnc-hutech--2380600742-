@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ cipher.title }}{% endblock %}
+{% block content %}
+<h1>{{ cipher.title }}</h1>
+<form method="post" action="/{{ slug }}">
+  <label for="text">Text</label>
+  <textarea id="text" name="text" rows="4" required>{{ text or '' }}</textarea>
+
+  <label for="key">{{ cipher.key_label }}</label>
+  <input id="key" name="key" type="{{ cipher.key_type }}" value="{{ key or '' }}" required>
+
+  <button type="submit" name="action" value="encrypt">Encrypt</button>
+  <button type="submit" name="action" value="decrypt">Decrypt</button>
+</form>
+
+{% if error %}
+<div class="result error"><b>Lỗi:</b> {{ error }}</div>
+{% elif result is not none %}
+<div class="result"><b>{{ 'Encrypted' if action == 'encrypt' else 'Decrypted' }}:</b> {{ result }}</div>
+{% endif %}
+{% endblock %}

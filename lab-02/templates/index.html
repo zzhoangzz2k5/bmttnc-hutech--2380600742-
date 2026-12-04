@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Classic Ciphers Demo</h1>
+<p>Chọn một thuật toán trên menu để mã hoá / giải mã:</p>
+<ul>
+  {% for slug, c in ciphers.items() %}
+  <li><a href="/{{ slug }}">{{ c.title }}</a></li>
+  {% endfor %}
+</ul>
+{% endblock %}
