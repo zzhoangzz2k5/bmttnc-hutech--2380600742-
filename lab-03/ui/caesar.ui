@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry"><rect><x>0</x><y>0</y><width>760</width><height>650</height></rect></property>
+  <property name="windowTitle"><string>Caesar Cipher</string></property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="verticalLayout">
+    <property name="leftMargin"><number>20</number></property><property name="topMargin"><number>18</number></property><property name="rightMargin"><number>20</number></property><property name="bottomMargin"><number>18</number></property>
+    <item><widget class="QLabel" name="lbl_title"><property name="text"><string>CAESAR CIPHER</string></property><property name="alignment"><set>Qt::AlignCenter</set></property><property name="styleSheet"><string>font-size: 22px; font-weight: 700; color: #17324d;</string></property></widget></item>
+    <item><widget class="QLabel" name="lbl_subtitle"><property name="text"><string>Desktop client - Lab 2 API</string></property><property name="alignment"><set>Qt::AlignCenter</set></property><property name="styleSheet"><string>color: #64748b;</string></property></widget></item>
+    <item><widget class="QGroupBox" name="group_plain"><property name="title"><string>Plain text</string></property><layout class="QVBoxLayout" name="plainLayout"><item><widget class="QPlainTextEdit" name="txt_plain_text"><property name="minimumSize"><size><width>0</width><height>150</height></size></property><property name="placeholderText"><string>Type the message to encrypt</string></property></widget></item></layout></widget></item>
+    <item><layout class="QHBoxLayout" name="keyLayout"><item><widget class="QLabel" name="lbl_key"><property name="text"><string>Shift key</string></property></widget></item><item><widget class="QLineEdit" name="txt_key"><property name="placeholderText"><string>Enter an integer</string></property></widget></item></layout></item>
+    <item><layout class="QHBoxLayout" name="actionLayout"><item><widget class="QPushButton" name="btn_encrypt"><property name="text"><string>Encrypt</string></property></widget></item><item><widget class="QPushButton" name="btn_decrypt"><property name="text"><string>Decrypt</string></property></widget></item><item><widget class="QPushButton" name="btn_clear"><property name="text"><string>Clear</string></property></widget></item></layout></item>
+    <item><widget class="QGroupBox" name="group_cipher"><property name="title"><string>Cipher text</string></property><layout class="QVBoxLayout" name="cipherLayout"><item><widget class="QPlainTextEdit" name="txt_cipher_text"><property name="minimumSize"><size><width>0</width><height>150</height></size></property><property name="placeholderText"><string>Encrypted text appears here</string></property></widget></item></layout></widget></item>
+   </layout>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <resources/><connections/>
+</ui>

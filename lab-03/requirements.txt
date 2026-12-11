@@ -1,0 +1,5 @@
+Flask>=2.3.2
+PyQt5>=5.15.10
+ecdsa>=0.19.0
+requests>=2.31.0
+rsa>=4.9

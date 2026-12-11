@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry"><rect><x>0</x><y>0</y><width>1060</width><height>760</height></rect></property>
+  <property name="windowTitle"><string>RSA Cipher</string></property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="verticalLayout">
+    <property name="leftMargin"><number>20</number></property><property name="topMargin"><number>18</number></property><property name="rightMargin"><number>20</number></property><property name="bottomMargin"><number>18</number></property>
+    <item><widget class="QLabel" name="lbl_title"><property name="text"><string>RSA CIPHER</string></property><property name="alignment"><set>Qt::AlignCenter</set></property><property name="styleSheet"><string>font-size: 22px; font-weight: 700; color: #17324d;</string></property></widget></item>
+    <item><widget class="QLabel" name="lbl_subtitle"><property name="text"><string>Key generation - Encryption - Decryption - Digital signatures</string></property><property name="alignment"><set>Qt::AlignCenter</set></property><property name="styleSheet"><string>color: #64748b;</string></property></widget></item>
+    <item><layout class="QHBoxLayout" name="keyLayout"><item><spacer name="keyLeft"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item><item><widget class="QPushButton" name="btn_gen_keys"><property name="text"><string>Generate Keys</string></property></widget></item><item><spacer name="keyRight"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item></layout></item>
+    <item><layout class="QHBoxLayout" name="columnsLayout">
+     <item><layout class="QVBoxLayout" name="leftColumn">
+      <item><widget class="QGroupBox" name="group_plain"><property name="title"><string>Plain text</string></property><layout class="QVBoxLayout" name="plainLayout"><item><widget class="QPlainTextEdit" name="txt_plain_text"><property name="minimumSize"><size><width>0</width><height>125</height></size></property><property name="placeholderText"><string>Message to encrypt or decrypted result</string></property></widget></item></layout></widget></item>
+      <item><widget class="QGroupBox" name="group_cipher"><property name="title"><string>Cipher text (hex)</string></property><layout class="QVBoxLayout" name="cipherLayout"><item><widget class="QPlainTextEdit" name="txt_cipher_text"><property name="minimumSize"><size><width>0</width><height>125</height></size></property><property name="placeholderText"><string>Encrypted hexadecimal data</string></property></widget></item></layout></widget></item>
+      <item><layout class="QHBoxLayout" name="encryptionButtons"><item><widget class="QPushButton" name="btn_encrypt"><property name="text"><string>Encrypt (public key)</string></property></widget></item><item><widget class="QPushButton" name="btn_decrypt"><property name="text"><string>Decrypt (private key)</string></property></widget></item></layout></item>
+     </layout></item>
+     <item><layout class="QVBoxLayout" name="rightColumn">
+      <item><widget class="QGroupBox" name="group_info"><property name="title"><string>Information to sign</string></property><layout class="QVBoxLayout" name="infoLayout"><item><widget class="QPlainTextEdit" name="txt_info"><property name="minimumSize"><size><width>0</width><height>125</height></size></property><property name="placeholderText"><string>Enter the message to sign and verify</string></property></widget></item></layout></widget></item>
+      <item><widget class="QGroupBox" name="group_signature"><property name="title"><string>Signature (hex)</string></property><layout class="QVBoxLayout" name="signatureLayout"><item><widget class="QPlainTextEdit" name="txt_sign"><property name="minimumSize"><size><width>0</width><height>125</height></size></property><property name="placeholderText"><string>Generated signature or paste one to verify</string></property></widget></item></layout></widget></item>
+      <item><layout class="QHBoxLayout" name="signatureButtons"><item><widget class="QPushButton" name="btn_sign"><property name="text"><string>Sign</string></property></widget></item><item><widget class="QPushButton" name="btn_verify"><property name="text"><string>Verify</string></property></widget></item></layout></item>
+     </layout></item>
+    </layout></item>
+   </layout>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <resources/><connections/>
+</ui>

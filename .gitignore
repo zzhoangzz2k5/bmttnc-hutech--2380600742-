@@ -1,3 +1,8 @@
 # Compiled Python files
 *.pyc
 __pycache__/
+
+# Lab 03 local environment and generated cryptographic keys
+lab-03/.venv/
+lab-03/cipher/rsa/keys/*.pem
+lab-03/cipher/ecc/keys/*.pem

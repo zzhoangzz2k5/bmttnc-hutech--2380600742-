@@ -1,0 +1,91 @@
+{
+  "info": {
+    "_postman_id": "64f2b91d-2080-4ddd-a8ae-038e3a050301",
+    "name": "Lab 03 - RSA and ECC",
+    "description": "Requests for the Lab 03 Flask API. Start lab-03/api.py before sending requests.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://127.0.0.1:5000" },
+    { "key": "rsa_ciphertext", "value": "" },
+    { "key": "rsa_signature", "value": "" },
+    { "key": "ecc_signature", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "RSA",
+      "item": [
+        {
+          "name": "generate_keys",
+          "request": { "method": "GET", "url": "{{base_url}}/api/rsa/generate_keys" }
+        },
+        {
+          "name": "encrypt",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"message\": \"Xin chao Lab 3\",\n  \"key_type\": \"public\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{base_url}}/api/rsa/encrypt"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["if (pm.response.code === 200) pm.collectionVariables.set('rsa_ciphertext', pm.response.json().encrypted_message);"] } }]
+        },
+        {
+          "name": "decrypt",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"ciphertext\": \"{{rsa_ciphertext}}\",\n  \"key_type\": \"private\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{base_url}}/api/rsa/decrypt"
+          }
+        },
+        {
+          "name": "sign",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"message\": \"HUTECH University\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{base_url}}/api/rsa/sign"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["if (pm.response.code === 200) pm.collectionVariables.set('rsa_signature', pm.response.json().signature);"] } }]
+        },
+        {
+          "name": "verify",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"message\": \"HUTECH University\",\n  \"signature\": \"{{rsa_signature}}\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{base_url}}/api/rsa/verify"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ECC",
+      "item": [
+        {
+          "name": "generate_keys",
+          "request": { "method": "GET", "url": "{{base_url}}/api/ecc/generate_keys" }
+        },
+        {
+          "name": "sign",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"message\": \"HUTECH University\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{base_url}}/api/ecc/sign"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["if (pm.response.code === 200) pm.collectionVariables.set('ecc_signature', pm.response.json().signature);"] } }]
+        },
+        {
+          "name": "verify",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"message\": \"HUTECH University\",\n  \"signature\": \"{{ecc_signature}}\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{base_url}}/api/ecc/verify"
+          }
+        }
+      ]
+    }
+  ]
+}
