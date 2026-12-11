@@ -29,7 +29,6 @@ class CaesarApp(QMainWindow):
         self.api_base = os.environ.get("CAESAR_API_URL", "http://127.0.0.1:5000").rstrip("/")
         self.ui.btn_encrypt.clicked.connect(self.encrypt)
         self.ui.btn_decrypt.clicked.connect(self.decrypt)
-        self.ui.btn_clear.clicked.connect(self.clear)
 
     def _request(self, action, payload, result_name, output_widget):
         try:
@@ -54,12 +53,6 @@ class CaesarApp(QMainWindow):
             "cipher_text": self.ui.txt_cipher_text.toPlainText(),
             "key": self.ui.txt_key.text().strip(),
         }, "decrypted_message", self.ui.txt_plain_text)
-
-    def clear(self):
-        self.ui.txt_plain_text.clear()
-        self.ui.txt_cipher_text.clear()
-        self.ui.txt_key.clear()
-
 
 if __name__ == "__main__":
     app = QApplication(sys.argv)
