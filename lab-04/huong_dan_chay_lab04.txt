@@ -1,0 +1,73 @@
+============================================================
+HƯỚNG DẪN CHẠY TEST LAB 04
+============================================================
+
+0. CÀI ĐẶT THƯ VIỆN (chỉ cần chạy 1 lần)
+------------------------------------------------------------
+& "C:\Users\T&T Center\AppData\Local\Programs\Python\Python314\python.exe" -m pip install -r .\lab-04\aes_rsa_socket\requirements.txt
+& "C:\Users\T&T Center\AppData\Local\Programs\Python\Python314\python.exe" -m pip install -r .\lab-04\dh_key_pair\requirements.txt
+& "C:\Users\T&T Center\AppData\Local\Programs\Python\Python314\python.exe" -m pip install -r .\lab-04\websocket\requirements.txt
+
+
+1. BÀI 4.6.1 & 4.7 CÂU 01 - AES + RSA SOCKET (aes_rsa_socket)
+------------------------------------------------------------
+- Terminal 1 (Server - port 12345):
+  cd D:\bmttnc-hutech--2380600742-\lab-04\aes_rsa_socket
+  & "C:\Users\T&T Center\AppData\Local\Programs\Python\Python314\python.exe" .\server.py
+
+- Terminal 2 (Client CLI):
+  cd D:\bmttnc-hutech--2380600742-\lab-04\aes_rsa_socket
+  & "C:\Users\T&T Center\AppData\Local\Programs\Python\Python314\python.exe" .\client.py
+
+- Terminal 3 (Client UI - Câu 01, Host: localhost, Port: 12345):
+  cd D:\bmttnc-hutech--2380600742-\lab-04\aes_rsa_socket
+  & "C:\Users\T&T Center\AppData\Local\Programs\Python\Python314\python.exe" .\client_ui.py
+
+
+2. BÀI 4.6.2 & 4.7 CÂU 02 - DIFFIE-HELLMAN (dh_key_pair)
+------------------------------------------------------------
+- CLI (1 Terminal):
+  cd D:\bmttnc-hutech--2380600742-\lab-04\dh_key_pair
+  & "C:\Users\T&T Center\AppData\Local\Programs\Python\Python314\python.exe" .\server.py
+  & "C:\Users\T&T Center\AppData\Local\Programs\Python\Python314\python.exe" .\client.py
+
+- UI (Câu 02 - Bấm nút 1 trước, đợi xong rồi bấm nút 2):
+  cd D:\bmttnc-hutech--2380600742-\lab-04\dh_key_pair
+  & "C:\Users\T&T Center\AppData\Local\Programs\Python\Python314\python.exe" .\ui_dh.py
+
+
+3. BÀI 4.6.3 & 4.7 CÂU 03 - HÀM BĂM (hash)
+------------------------------------------------------------
+- CLI (1 Terminal):
+  cd D:\bmttnc-hutech--2380600742-\lab-04\hash
+  & "C:\Users\T&T Center\AppData\Local\Programs\Python\Python314\python.exe" .\md5_hash.py
+  & "C:\Users\T&T Center\AppData\Local\Programs\Python\Python314\python.exe" .\md5_library.py
+  & "C:\Users\T&T Center\AppData\Local\Programs\Python\Python314\python.exe" .\sha-256.py
+  & "C:\Users\T&T Center\AppData\Local\Programs\Python\Python314\python.exe" .\sha-3.py
+  & "C:\Users\T&T Center\AppData\Local\Programs\Python\Python314\python.exe" .\blake2.py
+
+- UI (Câu 03):
+  cd D:\bmttnc-hutech--2380600742-\lab-04\hash
+  & "C:\Users\T&T Center\AppData\Local\Programs\Python\Python314\python.exe" .\ui_hash.py
+
+
+4. BÀI 4.6.4 - WEBSOCKET TORNADO (websocket)
+------------------------------------------------------------
+- Terminal 1 (Server - port 8888):
+  cd D:\bmttnc-hutech--2380600742-\lab-04\websocket
+  & "C:\Users\T&T Center\AppData\Local\Programs\Python\Python314\python.exe" .\server.py
+
+- Terminal 2 (Client):
+  cd D:\bmttnc-hutech--2380600742-\lab-04\websocket
+  & "C:\Users\T&T Center\AppData\Local\Programs\Python\Python314\python.exe" .\client.py
+
+
+5. BÀI 4.7 CÂU 04 - WEBSOCKET TORNADO + AES (websocket_aes)
+------------------------------------------------------------
+- Terminal 1 (Server - port 8889):
+  cd D:\bmttnc-hutech--2380600742-\lab-04\websocket_aes
+  & "C:\Users\T&T Center\AppData\Local\Programs\Python\Python314\python.exe" .\server.py
+
+- Terminal 2 (Client):
+  cd D:\bmttnc-hutech--2380600742-\lab-04\websocket_aes
+  & "C:\Users\T&T Center\AppData\Local\Programs\Python\Python314\python.exe" .\client.py
