@@ -2,25 +2,25 @@ import sys
 from PIL import Image
 
 def decode_image(encoded_image_path):
-    img = Image.open(encoded_image_path)
+    img = Image.open(encoded_image_path).convert("RGB")
     width, height = img.size
-    binary_message = ""
+    raw_bytes = bytearray()
+    bit_buffer = ""
 
     for row in range(height):
         for col in range(width):
             pixel = img.getpixel((col, row))
 
             for color_channel in range(3):
-                binary_message += format(pixel[color_channel], '08b')[-1]
+                bit_buffer += str(pixel[color_channel] & 1)
+                if len(bit_buffer) == 8:
+                    byte_val = int(bit_buffer, 2)
+                    bit_buffer = ""
+                    if byte_val == 0: # Kết thúc thông điệp khi gặp byte null '\0'
+                        return raw_bytes.decode("utf-8", errors="replace")
+                    raw_bytes.append(byte_val)
 
-    message = ""
-    for i in range(0, len(binary_message), 8):
-        char = chr(int(binary_message[i:i+8], 2))
-        if char == '\0': # Kết thúc thông điệp khi gặp dấu '\0'
-            break
-        message += char
-
-    return message
+    return raw_bytes.decode("utf-8", errors="replace")
 
 def main():
     if len(sys.argv) != 2:

@@ -33,10 +33,16 @@ class Blockchain:
         return self.get_previous_block().index + 1
 
     def is_chain_valid(self, chain):
+        if not chain:
+            return False
         previous_block = chain[0]
+        if previous_block.hash != previous_block.calculate_hash():
+            return False
         block_index = 1
         while block_index < len(chain):
             block = chain[block_index]
+            if block.hash != block.calculate_hash():
+                return False
             if block.previous_hash != previous_block.hash:
                 return False
             previous_proof = previous_block.proof
